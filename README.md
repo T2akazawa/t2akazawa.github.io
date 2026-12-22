@@ -2,11 +2,10 @@
 
 ## 素材の配置
 
-- `figure/videos/` — 研究デモの動画とサムネイル。ローカルのGIF書き出しもここに置きます。
+- `figure/videos/` — 研究デモの動画とサムネイル。
 - `figure/icons/skills/` — Skillページなどで使用するアイコン。
 - `figure/icons/devicon/` — Deviconのアイコンとライセンス。
 - `figure/images/` — HomeとAboutの画像。
-- `figure/images/legacy/` — 過去のデザインで使用した画像。
 - `figure/data/` — 3D表示と点群表示のデータ。
 - `fonts/` — フォントとライセンス。
 
