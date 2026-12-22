@@ -4,214 +4,118 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog | Tomoki Takazawa</title>
-  <meta name="description"
-      content="Blog of Tomoki Takazawa, focusing on digital twins, laboratory automation, robotics, and AI research." />
-  <style>
-    /* リセット */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: #020016; font-family: sans-serif; }
-    /* ナビゲーション */
-    .navbar {
-      background-color: #020016;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      padding: 12px 20px;
-      min-height: 60px;
-    }
-    .navbar .logo img { height: 40px; }
-    .navbar .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .navbar .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-    }
-    /* ホバーエフェクト */
-    .navbar .nav-links a {
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: 
-        background-color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        letter-spacing 0.4s cubic-bezier(0.37, 0, 0.63, 1);
-    }
-    .navbar .nav-links a:hover {
-      background: #fff;
-      color: #020016;
-      letter-spacing: 0.15em;
-    }
-    /* Blog ヘッダー */
-    .blog-header {
-      text-align: center;
-      font-size: 1rem;
-      margin: 20px 0;
-    }
-    .blog-header h2 {
-      display: inline-block;
-      background-color: #020016;
-      color: white;
-      padding: 10px 20px;
-      font-size: 1rem;
-      border-radius: 4px;
-    }
-    /* Qiita プレビュー */
-    .blog-list {
-      width: min(100%, 900px);
-      margin: 0 auto 50px;
-      padding: 0 20px;
-    }
-    .blog-list-responsive {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 32px;
-    }
-    .embed {
-      width: min(100%, 680px);
-    }
-    .blog-card {
-      display: block;
-      width: 100%;
-      padding: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      color: white;
-      text-decoration: none;
-      transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        background-color 0.3s ease;
-    }
-    .blog-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.4);
-      background: rgba(255, 255, 255, 0.1);
-    }
-    .blog-card .site-name {
-      display: inline-block;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
-      color: #c8c8ff;
-      letter-spacing: 0.08em;
-    }
-    .blog-card h3 {
-      margin-bottom: 12px;
-      font-size: 1.15rem;
-      line-height: 1.6;
-    }
-    .blog-card p {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* フェードイン（ページ読み込み時） */
-    body {
-      opacity: 0;
-      animation: fadeIn 2.5s ease forwards;
-    }
-    /* フェードアウト（ページ遷移時） */
-    body.fade-out {
-      opacity: 0;
-      transition: opacity 2.5s ease;
-    }
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-    @media (max-width: 768px) {
-      .navbar {
-        justify-content: center;
-        padding: 12px 16px;
-      }
-      .navbar .logo,
-      .navbar .nav-links {
-        width: 100%;
-      }
-      .navbar .logo {
-        text-align: center;
-      }
-      .navbar .nav-links {
-        justify-content: center;
-      }
-      .navbar .nav-links a {
-        font-size: 15px;
-      }
-    }
-  </style>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <meta name="description" content="高澤知起の研究と技術記事。立位姿勢制御や強化学習についての論文と解説を紹介します。" />
+  <link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="blog.css">
+  <script defer src="blog.js"></script>
 </head>
-<script>
-  document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', e => {
-      const url = link.getAttribute('href');
-
-      // 除外条件
-      if (
-        url.startsWith('#') ||
-        url.startsWith('http') ||
-        link.target === '_blank'
-      ) return;
-
-      e.preventDefault();
-      document.body.classList.add('fade-out');
-
-      setTimeout(() => {
-        window.location.href = url;
-      }, 400);
-    });
-  });
-</script>
 <body>
-  <!-- ナビゲーション -->
-  <nav class="navbar">
-    <div class="logo">
-      <a href="index.html"><img src="figure/logo.png" alt="Logo"></a>
-    </div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="skill.html">Skill</a>
-      <a href="publications.html">Publications</a>
-      <a href="blog.html">Blog</a>
+  <nav class="navbar" aria-label="メインナビゲーション">
+    <a class="logo" href="index.html" aria-label="Tomoki Takazawa">
+      <span class="initial" aria-hidden="true">T</span>
+      <span aria-hidden="true">omoki<br>akazawa</span>
+    </a>
+    <div class="nav-links" lang="en">
+      <a href="index.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+        Home
+      </a>
+      <a href="about.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6.5 0 0 1 15 0"/></svg>
+        About
+      </a>
+      <a href="skill.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7.4 9.5-5 9.5 5-9.5 5zM2.5 12l9.5 5 9.5-5m-19 4.5 9.5 5 9.5-5"/></svg>
+        Skill
+      </a>
+      <a href="publications.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        Publications
+      </a>
+      <a href="blog.html" aria-current="page">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 1.2-5 12-12a1.7 1.7 0 0 1 2.4 0L21 4.4a1.7 1.7 0 0 1 0 2.4l-12 12Z M14.5 5.7l3.8 3.8M13 20h8"/></svg>
+        Blog
+      </a>
     </div>
   </nav>
 
-  <!-- Blog タイトル -->
-  <div class="blog-header">
-    <h2>Blog</h2>
-  </div>
-
-  <div class="blog-list">
-    <div class="blog-list-responsive">
-      <div class="embed">
-        <a class="blog-card" href="https://link.springer.com/article/10.1007/s00422-024-00993-0" target="_blank" rel="noopener noreferrer">
-          <span class="site-name">Springer</span>
-          <h3>How the brain can be trained to achieve an intermittent control strategy for stabilizing quiet stance by means of reinforcement learning</h3>
-          <p>
-            Springer 掲載論文です。人間の姿勢制御に関する研究で、強化学習を用いて、安定した立位姿勢を実現するための制御戦略が脳内でどのように訓練されるかを探求しました。
-          </p>
-        </a>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Research notes</p>
+        <h1>Blog<span>.</span></h1>
       </div>
-      <div class="embed">
-        <a class="blog-card" href="https://qiita.com/NavyResearch/items/debd119a6e19a4841613" target="_blank" rel="noopener noreferrer">
-          <span class="site-name">Qiita</span>
-          <h3>強化学習 （森本哲郎 著） 掲載図1.12の導出</h3>
-          <p>
-            Qiita に掲載している記事ページです。書籍『強化学習（森本哲郎 著）』掲載図1.12の導出過程を解説しています。
-          </p>
-        </a>
-      </div>
+      <svg class="flight" viewBox="0 0 800 154" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="path-color" x2="1" y2="0">
+            <stop stop-color="#68f6e0" stop-opacity="0"/>
+            <stop offset=".3" stop-color="#68f6e0"/>
+            <stop offset="1" stop-color="#717aff"/>
+          </linearGradient>
+          <linearGradient id="wing" x2="1" y2=".3">
+            <stop stop-color="#3c75ff"/>
+            <stop offset=".6" stop-color="#48def7"/>
+            <stop offset="1" stop-color="#92ffec"/>
+          </linearGradient>
+          <path id="trail" d="M0 68 C120 8 201 138 345 101 S457 7 416 33 S434 158 647 85"/>
+          <pattern id="dust" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r=".84" fill="#c8fff9"/>
+          </pattern>
+        </defs>
+        <use href="#trail" stroke="url(#path-color)" stroke-width="2.1" stroke-dasharray=".4 7" stroke-linecap="round"/>
+        <use class="spark" href="#trail" stroke="#a3ffff" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="12 900"/>
+        <g class="plane">
+          <path d="M618 58 759 22 663 78Z" fill="url(#wing)" fill-opacity=".43"/>
+          <path d="M663 78 759 22 677 89 660 120Z" fill="#294ea1" fill-opacity=".6"/>
+          <path d="M677 89 759 22 716 113Z" fill="url(#wing)" fill-opacity=".8"/>
+          <path d="M618 58 759 22 716 113 677 89 660 120 663 78Z" fill="url(#dust)" stroke="url(#wing)" stroke-width="1.6"/>
+          <path d="M663 78 759 22 677 89M660 120l33-21" stroke="#9afffa" stroke-width="1.25"/>
+        </g>
+      </svg>
     </div>
-  </div>
-  
+
+    <section class="articles" aria-label="論文と技術記事">
+      <article>
+        <a href="https://link.springer.com/article/10.1007/s00422-024-00993-0" target="_blank" rel="noopener noreferrer">
+          <div class="cover">
+            <canvas id="balance" width="1200" height="500" aria-hidden="true"></canvas>
+            <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </div>
+          <div class="text">
+            <div class="meta">
+              <span>Springer</span>
+              <time datetime="2024-07-12">2024.07.12</time>
+            </div>
+            <h2 lang="en">How the brain can be trained to achieve an intermittent control strategy for stabilizing quiet stance by means of reinforcement learning</h2>
+            <p>人は立っているとき、いつ身体の揺れを抑えるのか。必要なときだけ姿勢を補正する「間欠制御」を、強化学習で獲得する仕組みを調べました。</p>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a href="https://qiita.com/NavyResearch/items/debd119a6e19a4841613" target="_blank" rel="noopener noreferrer">
+          <div class="cover">
+            <canvas id="policies" width="1200" height="500" aria-hidden="true"></canvas>
+            <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </div>
+          <div class="text">
+            <div class="meta">
+              <span>Qiita</span>
+              <time datetime="2024-06-02">2024.06.02</time>
+            </div>
+            <h2><span>強化学習 （森本哲郎 著）</span> 掲載図1.12の導出</h2>
+            <p>目先の報酬と将来の報酬のどちらを重視するかで、最適な行動はどう変わるのか。3つの方策について価値関数を導き、割引率との関係をPythonでグラフにします。</p>
+          </div>
+        </a>
+      </article>
+    </section>
+  </main>
 </body>
 </html>

@@ -4,142 +4,102 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tomoki Takazawa | Digital Twin & Human Brain / Robotics Research</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <meta name="description"
       content="Personal website of Tomoki Takazawa, focusing on digital twins, laboratory automation, robotics, and AI research." />
-  <style>
-    /* リセット */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: #020016; }
-
-    /* ナビゲーションバー */
-    .navbar {
-      background-color: #020016;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      padding: 12px 20px;
-      min-height: 60px;
-    }
-    .navbar .logo img {
-      height: 40px;
-    }
-    .navbar .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .navbar .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    /* ホバーエフェクト */
-    .navbar .nav-links a {
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: 
-        background-color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        letter-spacing 0.4s cubic-bezier(0.37, 0, 0.63, 1);
-    }
-    .navbar .nav-links a:hover {
-      background: #fff;
-      color: #020016;
-      letter-spacing: 0.15em;
-    }
-
-    /* メイン画像 */
-    .main-image {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      max-height: calc(100vh - 84px);
-      min-height: 0;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* フェードイン（ページ読み込み時） */
-    body {
-      opacity: 0;
-      animation: fadeIn 2.5s ease forwards;
-    }
-    /* フェードアウト（ページ遷移時） */
-    body.fade-out {
-      opacity: 0;
-      transition: opacity 2.5s ease;
-    }
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-    @media (max-width: 768px) {
-      .navbar {
-        justify-content: center;
-        padding: 12px 16px;
-      }
-      .navbar .logo,
-      .navbar .nav-links {
-        width: 100%;
-      }
-      .navbar .logo {
-        text-align: center;
-      }
-      .navbar .nav-links {
-        justify-content: center;
-      }
-      .navbar .nav-links a {
-        font-size: 15px;
-      }
-      .main-image {
-        max-height: calc(100vh - 120px);
-      }
-    }
-    @media (max-width: 480px) {
-      .main-image {
-        max-height: calc(100vh - 132px);
-      }
-    }
-  </style>
+  <link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="figure/twin-mesh.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
-<script>
-  document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', e => {
-      const url = link.getAttribute('href');
-
-      // 除外条件
-      if (
-        url.startsWith('#') ||
-        url.startsWith('http') ||
-        link.target === '_blank'
-      ) return;
-
-      e.preventDefault();
-      document.body.classList.add('fade-out');
-
-      setTimeout(() => {
-        window.location.href = url;
-      }, 400);
-    });
-  });
-</script>
 <body>
-  <nav class="navbar">
-    <div class="logo">
-      <a href="#"><img src="figure/logo.png" alt="Logo"></a>
-    </div>
-    <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="skill.html">Skill</a>
-      <a href="publications.html">Publications</a>
-      <a href="blog.html">Blog</a>
+  <nav class="navbar" aria-label="メインナビゲーション">
+    <a class="logo" href="index.html" aria-label="Tomoki Takazawa">
+      <span class="initial" aria-hidden="true">T</span>
+      <span aria-hidden="true">omoki<br>akazawa</span>
+    </a>
+    <div class="nav-links" lang="en">
+      <a href="index.html" aria-current="page">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+        Home
+      </a>
+      <a href="about.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6.5 0 0 1 15 0"/></svg>
+        About
+      </a>
+      <a href="skill.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7.4 9.5-5 9.5 5-9.5 5zM2.5 12l9.5 5 9.5-5m-19 4.5 9.5 5 9.5-5"/></svg>
+        Skill
+      </a>
+      <a href="publications.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        Publications
+      </a>
+      <a href="blog.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 1.2-5 12-12a1.7 1.7 0 0 1 2.4 0L21 4.4a1.7 1.7 0 0 1 0 2.4l-12 12Z M14.5 5.7l3.8 3.8M13 20h8"/></svg>
+        Blog
+      </a>
     </div>
   </nav>
-  <img src="figure/main_digitaltwin.png" alt="Main Image" class="main-image">
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="heading">
+        <p class="eyebrow">Tomoki Takazawa</p>
+        <h1 id="title" lang="en">Digital <span>Twin.</span></h1>
+        <p class="lead">現実を忠実に再現した仮想空間で、<span>実機では難しい実験や解析を。</span></p>
+      </div>
+
+      <div class="stage" role="img" aria-label="実機を模したロボットアームと、同じ関節の動きを点群で映す仮想アーム">
+        <div class="scene">
+          <canvas id="floor" width="1440" height="660"></canvas>
+          <canvas id="signal" width="1440" height="660"></canvas>
+          <img src="figure/twin-poster.webp" width="2880" height="1320" fetchpriority="high" alt="">
+          <canvas id="robots" width="1440" height="660"></canvas>
+          <div class="label physical"><i></i>Physical</div>
+          <div class="label virtual"><i></i>Virtual</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="play" type="button" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5q0-2 1.8-1L21 11q1.8 1 0 2L7.8 20.5q-1.8 1-1.8-1Z" fill="currentColor"/></svg>
+          デモを見る
+        </button>
+        <a href="about.html">About me
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </div>
+
+      <button class="motion" type="button" aria-label="アニメーションを一時停止" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3"/><path class="resume" d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>
+      </button>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="demo-title">
+    <div class="dialog-head">
+      <h2 id="demo-title">Digital Twin<span>.</span></h2>
+      <button class="close" aria-label="閉じる" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </div>
+    <video controls muted playsinline loop preload="none" width="960" height="540" poster="figure/digital-twin.jpg"
+      aria-label="手先カメラで物体の位置と向きを推定し、仮想空間に反映するシミュレーション">
+      <source src="figure/digital-twin.mp4" type="video/mp4">
+      <a href="figure/digital-twin.mp4">動画を開く</a>
+    </video>
+    <div class="caption">
+      <p>シミュレーション上の手先カメラで箱の位置と向きを推定し、アームの動きとともに仮想空間に反映します。</p>
+      <a href="about.html#demos">研究デモ一覧へ →</a>
+    </div>
+  </dialog>
 </body>
 </html>

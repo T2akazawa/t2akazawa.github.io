@@ -4,510 +4,244 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Skills | Tomoki Takazawa</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <meta name="description"
       content="Skills of Tomoki Takazawa, focusing on digital twins, laboratory automation, robotics, and AI research." />
-  <style>
-    /* リセット */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: #020016; }
-    /* ナビゲーション */
-    .navbar {
-      background-color: #020016;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      padding: 12px 20px;
-      min-height: 60px;
-    }
-    .navbar .logo img {
-      height: 40px;
-    }
-    .navbar .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .navbar .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-    }
-    /* ホバーエフェクト */
-    .navbar .nav-links a {
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: 
-        background-color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        letter-spacing 0.4s cubic-bezier(0.37, 0, 0.63, 1);
-    }
-    .navbar .nav-links a:hover {
-      background: #fff;
-      color: #020016;
-      letter-spacing: 0.15em;
-    }
-    /* Hero セクション */
-    .hero {
-      position: relative;
-      width: 100%;
-      background-color: #f0f0f0;
-    }
-    .hero img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .hero .overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      line-height: 1.4;
-    }
-    .overlay-en {
-      font-family: 'Times New Roman', serif;
-      font-size: 1.75rem;
-      color: white;
-      display: block;
-    }
-
-    /* 言語セクション */
-    .languages {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 20px;
-    }
-    .languages-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .languages-list {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      justify-content: center;
-      color: #aaa;
-    }
-    .language-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 70px;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .language-item img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .language-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .language-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* フレームワークセクション */
-    .frameworks {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 60px;
-    }
-    .frameworks-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .frameworks-list {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      justify-content: center;
-      color: #aaa;
-    }
-    .framework-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 70px;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .framework-item img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .framework-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .framework-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* ツールセクション */
-    .tools {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 60px;
-    }
-    .tools-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .tools-list {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      justify-content: center;
-      color: #aaa;
-    }
-    .tool-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 70px;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .tool-item img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .tool-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .tool-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* 環境セクション */
-    .environments {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 60px;
-    }
-    .environments-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .environments-list {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      justify-content: center;
-      color: #aaa;
-    }
-    .environment-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 70px;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .environment-item img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .environment-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .environment-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* スキルセクション */
-    .skill {
-      background-color: #020016;
-      text-align: center;
-      padding-top: 10px;
-      padding-bottom: 40px;
-    }
-    .skill-title {
-      font-size: 1rem;
-      margin-top: 50px;
-      margin-bottom: 0;
-      color: white;
-    }
-    .skill-list {
-      max-width: 350px;
-      margin: 20px auto 0;
-      text-align: left;
-    }
-    .skill-list p {
-      margin-top: 1em;
-      font-size: 1rem;
-      color: white;
-      line-height: 0.4;
-    }
-    .skill-item {
-      display: grid;
-      grid-template-columns: 90px 1fr; /* 日付 | 本文 */
-      column-gap: 16px;
-      margin-top: 1.4em;
-    }
-    .skill-date {
-      color: #aaa;
-      font-size: 1rem;
-      text-align: left;
-      white-space: nowrap;
-    }
-    .skill-body {
-      color: white;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    /* フェードイン（ページ読み込み時） */
-    body {
-      opacity: 0;
-      animation: fadeIn 2.5s ease forwards;
-    }
-    /* フェードアウト（ページ遷移時） */
-    body.fade-out {
-      opacity: 0;
-      transition: opacity 2.5s ease;
-    }
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-    @media (max-width: 768px) {
-      .navbar {
-        justify-content: center;
-        padding: 12px 16px;
-      }
-      .navbar .logo,
-      .navbar .nav-links {
-        width: 100%;
-      }
-      .navbar .logo {
-        text-align: center;
-      }
-      .navbar .nav-links {
-        justify-content: center;
-      }
-      .navbar .nav-links a {
-        font-size: 15px;
-      }
-    }
-  </style>
+  <link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="skill.css">
+  <script defer src="skill.js"></script>
 </head>
-<script>
-  document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', e => {
-      const url = link.getAttribute('href');
-
-      // 除外条件
-      if (
-        url.startsWith('#') ||
-        url.startsWith('http') ||
-        link.target === '_blank'
-      ) return;
-
-      e.preventDefault();
-      document.body.classList.add('fade-out');
-
-      setTimeout(() => {
-        window.location.href = url;
-      }, 400);
-    });
-  });
-</script>
 <body>
-  <!-- ナビゲーション -->
-  <nav class="navbar">
-    <div class="logo">
-      <a href="index.html"><img src="figure/logo.png" alt="Logo"></a>
-    </div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="skill.html">Skill</a>
-      <a href="publications.html">Publications</a>
-      <a href="blog.html">Blog</a>
+  <nav class="navbar" aria-label="メインナビゲーション">
+    <a class="logo" href="index.html" aria-label="Tomoki Takazawa">
+      <span class="initial" aria-hidden="true">T</span>
+      <span aria-hidden="true">omoki<br>akazawa</span>
+    </a>
+    <div class="nav-links" lang="en">
+      <a href="index.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+        Home
+      </a>
+      <a href="about.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6.5 0 0 1 15 0"/></svg>
+        About
+      </a>
+      <a href="skill.html" aria-current="page">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7.4 9.5-5 9.5 5-9.5 5zM2.5 12l9.5 5 9.5-5m-19 4.5 9.5 5 9.5-5"/></svg>
+        Skill
+      </a>
+      <a href="publications.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        Publications
+      </a>
+      <a href="blog.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 1.2-5 12-12a1.7 1.7 0 0 1 2.4 0L21 4.4a1.7 1.7 0 0 1 0 2.4l-12 12Z M14.5 5.7l3.8 3.8M13 20h8"/></svg>
+        Blog
+      </a>
     </div>
   </nav>
 
-  <!-- Hero（Tape Image + テキスト） -->
-  <div class="hero">
-    <img src="figure/tape_short.png" alt="Tape Image">
-    <div class="overlay">
-      <span class="overlay-en"><b> Skill </b></span>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Tech stack</p>
+        <h1 lang="en">Skills<span>.</span></h1>
+      </div>
+      <canvas id="wave" aria-hidden="true"></canvas>
     </div>
-  </div>
 
-  <!-- Programming Language セクション -->
-  <section class="languages">
-    <h2 class="languages-title">Programming Languages</h2>
-    <div class="languages-list">
-      <div class="language-item">
-        <img src="figure/logo_python.png" alt="Python">
-        <span>Python</span>
-      </div>
-      <div class="language-item">
-        <img src="figure/logo_matlab.png" alt="MATLAB">
-        <span>MATLAB</span>
-      </div>
-      <div class="language-item">
-        <img src="figure/logo_r.png" alt="R">
-        <span>R</span>
-      </div>
-      <div class="language-item">
-        <img src="figure/logo_csharp.png" alt="C#">
-        <span>C#</span>
-      </div>
-      <div class="language-item">
-        <img src="figure/logo_javascript.png" alt="JavaScript">
-        <span>JavaScript</span>
-      </div>
-      <div class="language-item">
-        <img src="figure/logo_html.png" alt="HTML">
-        <span>HTML</span>
-      </div>
-      <div class="language-item">
-        <img src="figure/logo_css.png" alt="CSS">
-        <span>CSS</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Frameworks セクション -->
-  <section class="frameworks">
-    <h2 class="frameworks-title">Frameworks　/　Libraries</h2>
-    <div class="frameworks-list">
-      <div class="framework-item">
-        <img src="figure/logo_ros.png" alt="ROS">
-        <span>ROS</span>
-      </div>
-      <div class="framework-item">
-        <img src="figure/logo_moveit.png" alt="MoveIt">
-        <span>MoveIt</span>
-      </div>
-      <div class="framework-item">
-        <img src="figure/logo_pytorch.png" alt="PyTorch">
-        <span>PyTorch</span>
-      </div>
-      <div class="framework-item">
-        <img src="figure/logo_opencv.png" alt="OpenCV">
-        <span>OpenCV</span>
-      </div>
-      <div class="framework-item">
-        <img src="figure/logo_qt.png" alt="Qt">
-        <span>Qt</span>
-      </div>
-      <div class="framework-item">
-        <img src="figure/logo_meshlib.png" alt="MeshLib">
-        <span>MeshLib</span>
-      </div>
-      <div class="framework-item">
-        <img src="figure/logo_mediapipe.png" alt="MediaPipe">
-        <span>MediaPipe</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tools セクション -->
-  <section class="tools">
-    <h2 class="tools-title">Tools</h2>
-    <div class="tools-list">
-      <div class="tool-item">
-        <img src="figure/logo_vscode.png" alt="VSCode">
-        <span>VSCode</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_docker.png" alt="Docker">
-        <span>Docker</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_wsl.png" alt="WSL">
-        <span>WSL</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_git.png" alt="Git">
-        <span>Git</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_conda.png" alt="Conda">
-        <span>Conda</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_blender.png" alt="Blender">
-        <span>Blender</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_novnc.png" alt="noVNC">
-        <span>noVNC</span>
-      </div>
-      <div class="tool-item">
-        <img src="figure/logo_codex.png" alt="Codex">
-        <span>Codex</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Environments セクション -->
-  <section class="environments">
-    <h2 class="environments-title">Environments</h2>
-    <div class="environments-list">
-      <div class="environment-item">
-        <img src="figure/logo_windows.png" alt="Windows">
-        <span>Windows</span>
-      </div>
-      <div class="environment-item">
-        <img src="figure/logo_ubuntu.png" alt="Ubuntu">
-        <span>Ubuntu</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skill セクション -->
-  <section class="skill">
-    <h2 class="skill-title">Certifications</h2>
-    <div class="skill-list">
-      <div class="skill-item">
-        <div class="skill-date">2023.10</div>
-        <div class="skill-body">
-          基本情報技術者試験 合格
+    <section aria-label="技術スタック">
+      <div class="controls" hidden>
+        <div class="filters" role="group" aria-label="カテゴリーで絞り込み">
+          <button type="button" data-filter="all" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            All <span class="count">26</span>
+          </button>
+          <button type="button" data-filter="languages" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            Languages
+          </button>
+          <button type="button" data-filter="frameworks" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
+            Frameworks & Libraries
+          </button>
+          <button type="button" data-filter="tools" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3a6 6 0 0 0-4 8L3 18a2.1 2.1 0 0 0 3 3l7-7a6 6 0 0 0 8-7l-4 4-4-4 4-4a6 6 0 0 0-3 0Z"/></svg>
+            Tools
+          </button>
+          <button type="button" data-filter="environments" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            Environments
+          </button>
         </div>
-        <div class="skill-date">2024.04</div>
-        <div class="skill-body">
-          応用情報技術者試験 合格
-        </div>
-        <div class="skill-date">2025.07</div>
-        <div class="skill-body">
-          G検定 合格
-        </div>
+        <button type="button" class="shuffle" aria-label="シャッフル" title="アイコンの配置をシャッフル">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+          <span>Shuffle</span>
+        </button>
       </div>
-    </div>
-  </section>
+      <svg class="shapes" aria-hidden="true" width="0" height="0">
+        <defs>
+          <path id="hex" d="M46 2.8Q50 .5 54 2.8L95 26.5Q99 28.8 99 33.4V81.6Q99 86.2 95 88.5L54 112.2Q50 114.5 46 112.2L5 88.5Q1 86.2 1 81.6V33.4Q1 28.8 5 26.5Z"/>
+          <linearGradient id="glass" x2=".35" y2="1">
+            <stop stop-color="#e2f6ff" stop-opacity=".032"/>
+            <stop offset="1" stop-color="#020016" stop-opacity=".28"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="board">
+        <button type="button" class="tile" data-group="languages" data-info="数値計算やデータ解析、ロボットの制御を効率よく実装する汎用言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/python.svg" alt="" width="42" height="42">
+          <span>Python</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info="制御系の設計やシミュレーション、信号処理に用いる数値計算環境。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/matlab.svg" alt="" width="42" height="42">
+          <span>MATLAB</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info="実験データの統計解析や、分析結果の可視化に使う言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/r.svg" alt="" width="42" height="42">
+          <span>R</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info=".NET を使ったデスクトップアプリや業務ツールの開発に使う言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/csharp.svg" alt="" width="42" height="42">
+          <span>C#</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info="文書の構造や、画像・動画といったコンテンツの役割を定義するマークアップ言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/html5.svg" alt="" width="42" height="42">
+          <span>HTML</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info="画面幅に合わせたレイアウトや、操作に応じた動きと配色を設計するスタイルシート言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/css3.svg" alt="" width="42" height="42">
+          <span>CSS</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info="ブラウザ上でユーザーの操作に応じて表示を更新し、アニメーションを制御する言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/javascript.svg" alt="" width="42" height="42">
+          <span>JavaScript</span>
+        </button>
+        <button type="button" class="tile" data-group="languages" data-info="JavaScript に型を加え、データの不整合を実行前に見つけられる言語。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/typescript.svg" alt="" width="42" height="42">
+          <span>TypeScript</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="部品ごとに表示と振る舞いを設計し、データの変化に合わせて画面を更新する UI ライブラリ。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/react.svg" alt="" width="42" height="42">
+          <span>React</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="センサーや制御プログラムの間でデータをやり取りし、ロボットシステムを構築するための基盤。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_ros.png" alt="" width="42" height="42">
+          <span>ROS</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="ロボットアームの逆運動学や衝突判定、動作経路計画を扱うフレームワーク。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_moveit.png" alt="" width="42" height="42">
+          <span>MoveIt</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="ニューラルネットワークの構築や学習、推論に使う機械学習フレームワーク。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/pytorch.svg" alt="" width="42" height="42">
+          <span>PyTorch</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="カメラのキャリブレーションや特徴点の追跡、物体の姿勢推定に使う画像処理ライブラリ。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_opencv.png" alt="" width="42" height="42">
+          <span>OpenCV</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="映像から身体や手の特徴点を推定し、動作を解析するためのフレームワーク。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_mediapipe.png" alt="" width="42" height="42">
+          <span>MediaPipe</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="三角形メッシュの修復や立体同士のブーリアン演算に使う 3D データ処理ライブラリ。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_meshlib.png" alt="" width="42" height="42">
+          <span>MeshLib</span>
+        </button>
+        <button type="button" class="tile" data-group="frameworks" data-info="複数の OS で動作するグラフィカルな操作画面を構築するフレームワーク。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_qt.png" alt="" width="42" height="42">
+          <span>Qt</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="立体のモデリングやアニメーション、レンダリングを行う 3D 制作ツール。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_blender.png" alt="" width="42" height="42">
+          <span>Blender</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="拡張機能やデバッガーを使い、さまざまな言語で開発できるコードエディター。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/vscode.svg" alt="" width="42" height="42">
+          <span>VS Code</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="コードの調査や実装、テストを支援するコーディングエージェント。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_codex.png" alt="" width="42" height="42">
+          <span>Codex</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="ソースコードの変更履歴を記録し、複数の開発作業を統合するバージョン管理システム。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/git.svg" alt="" width="42" height="42">
+          <span>Git</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="アプリケーションと依存するライブラリをコンテナにまとめ、同じ実行環境を再現するツール。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/docker.svg" alt="" width="42" height="42">
+          <span>Docker</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="プロジェクトごとに Python や依存パッケージのバージョンを分けて管理するツール。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_conda.png" alt="" width="42" height="42">
+          <span>Conda</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="Web ブラウザからリモートのデスクトップを操作する VNC クライアント。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_novnc.png" alt="" width="42" height="42">
+          <span>noVNC</span>
+        </button>
+        <button type="button" class="tile" data-group="tools" data-info="Windows 上で Linux のコマンドや開発ツールを利用するための仕組み。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/logo_wsl.png" alt="" width="42" height="42">
+          <span>WSL</span>
+        </button>
+        <button type="button" class="tile" data-group="environments" data-info="ロボットソフトウェアや機械学習の開発環境を構築できる Linux ディストリビューション。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/ubuntu.svg" alt="" width="42" height="42">
+          <span>Ubuntu</span>
+        </button>
+        <button type="button" class="tile" data-group="environments" data-info="デスクトップアプリの開発や実行、機器の操作に利用できる OS。" disabled>
+          <svg viewBox="0 0 100 115" aria-hidden="true"><use href="#hex"/><use href="#hex" fill="url(#glass)"/></svg>
+          <img src="figure/devicon/windows11.svg" alt="" width="42" height="42">
+          <span>Windows</span>
+        </button>
+      </div>
+      <aside class="info" id="info" hidden>
+        <strong></strong>
+        <p></p>
+      </aside>
+      <p class="status" role="status"></p>
+    </section>
+
+    <section class="certs" aria-labelledby="cert-title">
+      <h2 id="cert-title">Certifications<span>.</span></h2>
+      <ol>
+        <li><time datetime="2023-10">2023.10</time><p>基本情報技術者試験 合格</p></li>
+        <li><time datetime="2024-04">2024.04</time><p>応用情報技術者試験 合格</p></li>
+        <li><time datetime="2025-07">2025.07</time><p>G検定 合格</p></li>
+      </ol>
+    </section>
+  </main>
 </body>
 </html>

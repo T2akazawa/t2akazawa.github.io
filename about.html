@@ -3,494 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Career | Tomoki Takazawa</title>
-  <meta name="description"
-      content="Career of Tomoki Takazawa, focusing on digital twins, laboratory automation, robotics, and AI research." />
-  <style>
-    /* リセット */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: #020016; }
-    /* ナビゲーション */
-    .navbar {
-      background-color: #020016;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      padding: 12px 20px;
-      min-height: 60px;
-    }
-    .navbar .logo img {
-      height: 40px;
-    }
-    .navbar .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .navbar .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-    }
-    /* ホバーエフェクト */
-    .navbar .nav-links a {
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: 
-        background-color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        color 0.4s cubic-bezier(0.37, 0, 0.63, 1),
-        letter-spacing 0.4s cubic-bezier(0.37, 0, 0.63, 1);
-    }
-    .navbar .nav-links a:hover {
-      background: #fff;
-      color: #020016;
-      letter-spacing: 0.15em;
-    }
-    /* Hero セクション */
-    .hero {
-      position: relative;
-      width: 100%;
-      background-color: #f0f0f0;
-      overflow: hidden;
-    }
-    .hero img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .hero .overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      line-height: 1.4;
-    }
-    .overlay-name-en {
-      font-family: 'Times New Roman', serif;
-      font-size: clamp(1.3rem, 3vw, 1.75rem);
-      color: white;
-      display: block;
-      white-space: nowrap;
-    }
-    .overlay-name-ja {
-      /* font-family: '游明朝', 'Yu Mincho', serif; */
-      font-size: clamp(0.8rem, 1.8vw, 1rem);
-      color: white;
-      display: block;
-      margin-top: 0.15em;
-      white-space: nowrap;
-    }
-
-    /* ロボティクスセクション */
-    .robotics {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 20px;
-    }
-    .robotics-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .robotics-list {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: center;
-      color: #aaa;
-      padding: 0 20px 8px;
-    }
-    .robotics-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 200px;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .robotics-item img {
-      width: 200px;
-      height: 100px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .robotics-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .robotics-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* コンピュータビジョンセクション */
-    .computervision {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 60px;
-    }
-    .computervision-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .computervision-list {
-      display: flex;
-      gap: 5px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      color: #aaa;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 0 20px 8px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(200, 200, 255, 0.75) rgba(255, 255, 255, 0.08);
-      -webkit-overflow-scrolling: touch;
-    }
-    .computervision-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 150px;
-      flex: 0 0 auto;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .computervision-item img {
-      width: 150px;
-      height: 100px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .computervision-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .computervision-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* 人セクション */
-    .human {
-      background-color: #020016;
-      text-align: center;
-      margin-top: 60px;
-    }
-    .human-title {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: white;
-    }
-    .human-list {
-      display: flex;
-      gap: 5px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      color: #aaa;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 0 20px 8px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(200, 200, 255, 0.75) rgba(255, 255, 255, 0.08);
-      -webkit-overflow-scrolling: touch;
-    }
-    .computervision-list::-webkit-scrollbar,
-    .human-list::-webkit-scrollbar {
-      height: 10px;
-    }
-    .computervision-list::-webkit-scrollbar-track,
-    .human-list::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-    }
-    .computervision-list::-webkit-scrollbar-thumb,
-    .human-list::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, rgba(154, 164, 255, 0.95), rgba(204, 228, 255, 0.9));
-      border-radius: 999px;
-      border: 2px solid rgba(2, 0, 22, 0.35);
-    }
-    .computervision-list::-webkit-scrollbar-thumb:hover,
-    .human-list::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(90deg, rgba(186, 194, 255, 0.98), rgba(230, 242, 255, 0.95));
-    }
-    .human-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 150px;
-      flex: 0 0 auto;
-      text-align: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .human-item img {
-      width: 150px;
-      height: 100px;
-      object-fit: contain;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .human-item span {
-      font-size: 14px;
-      color: #aaa;
-    }
-    .human-item:hover {
-      transform: translateY(-4px);
-      opacity: 0.85;
-    }
-
-    /* キャリアセクション */
-    .career {
-      background-color: #020016;
-      text-align: center;
-      padding-top: 60px;
-      padding-bottom: 40px;
-    }
-    .career-title {
-      /* font-family: 'Times New Roman', serif; */
-      font-size: 1rem;
-      margin: 0;
-      color: white;
-    }
-    .career-list {
-      max-width: 750px;
-      margin: 20px auto 0;
-      padding: 0 20px;
-      text-align: left;
-    }
-    .career-list p {
-      margin-top: 1em;
-      font-size: 1rem;
-      color: white;
-      line-height: 0.4;
-    }
-    .career-item {
-      display: grid;
-      grid-template-columns: 90px 1fr; /* 日付 | 本文 */
-      column-gap: 16px;
-      margin-top: 1.4em;
-    }
-    .career-date {
-      color: #aaa;
-      font-size: 1rem;
-      text-align: left;
-      white-space: nowrap;
-    }
-    .career-body {
-      color: white;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    /* フェードイン（ページ読み込み時） */
-    body {
-      opacity: 0;
-      animation: fadeIn 2.5s ease forwards;
-    }
-    /* フェードアウト（ページ遷移時） */
-    body.fade-out {
-      opacity: 0;
-      transition: opacity 2.5s ease;
-    }
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-    @media (max-width: 768px) {
-      .navbar {
-        justify-content: center;
-        padding: 12px 16px;
-      }
-      .navbar .logo,
-      .navbar .nav-links {
-        width: 100%;
-      }
-      .navbar .logo {
-        text-align: center;
-      }
-      .navbar .nav-links {
-        justify-content: center;
-      }
-      .navbar .nav-links a {
-        font-size: 15px;
-      }
-      .robotics-list {
-        justify-content: center;
-      }
-      .computervision-list,
-      .human-list {
-        justify-content: center;
-        padding: 0 16px 8px;
-      }
-      .career-list {
-        padding: 0 16px;
-      }
-      .hero img {
-        min-height: 160px;
-        object-fit: cover;
-      }
-      .hero .overlay {
-        width: calc(100% - 32px);
-      }
-      .overlay-name-en {
-        font-size: clamp(1rem, 5.2vw, 1.35rem);
-      }
-      .overlay-name-ja {
-        font-size: clamp(0.72rem, 3.2vw, 0.92rem);
-      }
-    }
-    @media (max-width: 480px) {
-      .navbar {
-        padding: 12px 12px;
-      }
-      .navbar .nav-links {
-        padding-bottom: 4px;
-      }
-      .robotics-list,
-      .computervision-list,
-      .human-list {
-        padding: 0 12px 8px;
-      }
-      .career-list {
-        padding: 0 12px;
-      }
-      .hero img {
-        min-height: 140px;
-      }
-      .hero .overlay {
-        width: calc(100% - 24px);
-      }
-      .overlay-name-en {
-        font-size: clamp(0.92rem, 5vw, 1.15rem);
-      }
-      .overlay-name-ja {
-        font-size: clamp(0.68rem, 3vw, 0.82rem);
-      }
-    }
-  </style>
+  <title>About | Tomoki Takazawa</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <meta name="description" content="高澤知起のプロフィールと研究デモ。ロボティクス、画像認識、粉体シミュレーション、立位姿勢制御と強化学習を動画で紹介します。" />
+  <link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="about.css">
+  <script src="about.js" defer></script>
+  <script src="figure/ur5e-points.js" defer></script>
+  <script src="particles.js" defer></script>
 </head>
-<script>
-  document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', e => {
-      const url = link.getAttribute('href');
-
-      // 除外条件
-      if (
-        url.startsWith('#') ||
-        url.startsWith('http') ||
-        link.target === '_blank'
-      ) return;
-
-      e.preventDefault();
-      document.body.classList.add('fade-out');
-
-      setTimeout(() => {
-        window.location.href = url;
-      }, 400);
-    });
-  });
-</script>
 <body>
-  <!-- ナビゲーション -->
-  <nav class="navbar">
-    <div class="logo">
-      <a href="index.html"><img src="figure/logo.png" alt="Logo"></a>
-    </div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="skill.html">Skill</a>
-      <a href="publications.html">Publications</a>
-      <a href="blog.html">Blog</a>
+  <nav class="navbar" aria-label="メインナビゲーション">
+    <a class="logo" href="index.html" aria-label="Tomoki Takazawa">
+      <span class="initial" aria-hidden="true">T</span>
+      <span aria-hidden="true">omoki<br>akazawa</span>
+    </a>
+    <div class="nav-links" lang="en">
+      <a href="index.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2.8 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+        Home
+      </a>
+      <a href="about.html" aria-current="page">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6.5 0 0 1 15 0"/></svg>
+        About
+      </a>
+      <a href="skill.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7.4 9.5-5 9.5 5-9.5 5zM2.5 12l9.5 5 9.5-5m-19 4.5 9.5 5 9.5-5"/></svg>
+        Skill
+      </a>
+      <a href="publications.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        Publications
+      </a>
+      <a href="blog.html">
+        <span class="nav-light" aria-hidden="true"></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 1.2-5 12-12a1.7 1.7 0 0 1 2.4 0L21 4.4a1.7 1.7 0 0 1 0 2.4l-12 12Z M14.5 5.7l3.8 3.8M13 20h8"/></svg>
+        Blog
+      </a>
     </div>
   </nav>
 
-  <!-- Hero（Tape Image + テキスト） -->
-  <div class="hero">
-    <img src="figure/tape.png" alt="Tape Image">
-    <div class="overlay">
-      <span class="overlay-name-en"><b>Tomoki Takazawa</b></span>
-      <span class="overlay-name-ja">高澤 知起</span>
-    </div>
-  </div>
-
-  <!-- Robotics セクション -->
-  <section class="robotics">
-    <h2 class="robotics-title">Robotics</h2>
-    <div class="robotics-list">
-      <div class="robotics-item">
-        <img src="figure/icon_motionplanning.png" alt="Motion Planning">
-        <span>動作経路計画</span>
-      </div>
-      <div class="robotics-item">
-        <img src="figure/icon_labautomation.png" alt="Lab Automation">
-        <span>ラボラトリオートメーション</span>
-      </div>
-      <div class="robotics-item">
-        <img src="figure/icon_digitaltwin.png" alt="Digital Twin">
-        <span>デジタルツイン</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Computer Vision セクション -->
-  <section class="computervision">
-    <h2 class="computervision-title">Computer Vision</h2>
-    <div class="computervision-list">
-      <div class="computervision-item">
-        <img src="figure/icon_poseestimation_object.png" alt="Posture Estimation (Object)">
-        <span>姿勢推定（物体）</span>
-      </div>
-      <div class="computervision-item">
-        <img src="figure/icon_poseestimation_human.png" alt="Posture Estimation (Human)">
-        <span>姿勢推定（人）</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Human セクション -->
-  <section class="human">
-    <h2 class="human-title">Human Brain</h2>
-    <div class="human-list">
-      <div class="human-item">
-        <img src="figure/icon_posturecontrol.png" alt="Posture Control">
-        <span>立位姿勢制御</span>
-      </div>
-      <div class="human-item">
-        <img src="figure/icon_reinforcementlearning.png" alt="Reinforcement Learning">
-        <span>強化学習</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Career セクション -->
-  <section class="career">
-    <h2 class="career-title">Career</h2>
-    <div class="career-list">
-      <div class="career-item">
-        <div class="career-date">2021.03</div>
-        <div class="career-body">
-          大阪大学 基礎工学部 システム科学科 生物工学コース 卒業（工学）
-        </div>
-        <div class="career-date">2023.03</div>
-        <div class="career-body">
-          大阪大学大学院 基礎工学研究科 機能創成専攻 生体工学領域 博士前期課程 修了（工学）
-        </div>
-        <div class="career-date">2023.04～</div>
-        <div class="career-body">
-          分析計測機器メーカー 研究所 勤務
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  </svg>
+  <main>
+    <section class="intro wrap" aria-labelledby="name">
+      <div class="identity">
+        <p class="eyebrow">About me</p>
+        <h1 id="name" lang="en">Tomoki<br>Takazawa<span>.</span></h1>
+        <p class="kanji">高澤 知起</p>
+        <p class="bio">ロボットを使った実験の自動化や、人がバランスを<br class="wide">保つ仕組みに関心があります。</p>
+        <div class="jump">
+          <a class="primary" href="#demos">デモを見る <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="#career">経歴を見る <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="visual" aria-hidden="true">
+        <div class="cloud">
+          <svg viewBox="0 0 800 620" class="tracks" fill="none">
+            <defs>
+              <radialGradient id="aura">
+                <stop stop-color="#2bbfff" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#2354ff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="trail" x2="1" y2=".1">
+                <stop stop-color="#50fff1" stop-opacity="0"/>
+                <stop offset=".26" stop-color="#50fff1"/>
+                <stop offset=".67" stop-color="#417eff"/>
+                <stop offset="1" stop-color="#825aff" stop-opacity="0"/>
+              </linearGradient>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M0 40 40 20 M0 0 40 20 M0 20 40 0 M0 20 40 40" stroke="#4b97ee" opacity=".38" stroke-width=".6"/>
+              </pattern>
+              <radialGradient id="grid-fade">
+                <stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="floor"><ellipse cx="425" cy="495" rx="360" ry="120" fill="url(#grid-fade)"/></mask>
+            </defs>
+            <ellipse cx="413" cy="292" rx="375" ry="298" fill="url(#aura)" opacity=".65"/>
+            <path fill="url(#grid)" mask="url(#floor)" d="M20 355H790V620H20Z"/>
+            <g transform="translate(494 501)" stroke="#449aff">
+              <ellipse rx="91" ry="21" stroke-width="1.6" opacity=".85"/>
+              <ellipse rx="106" ry="25" stroke-dasharray="2 7" opacity=".95"/>
+              <ellipse rx="158" ry="37" opacity=".43"/>
+              <ellipse rx="203" ry="48" opacity=".3" stroke-dasharray="6 7"/>
+              <path d="M-149 12A158 37 0 0 0 40 35.8M102 -28A158 37 0 0 1 157 -3" stroke="#6ecaff" stroke-width="2"/>
+            </g>
+            <g stroke="url(#trail)">
+              <path id="orbit" d="M-30 477C125 511 567 417 671 233S284 41 82 226" stroke-width="1.3" opacity=".75"/>
+              <path d="M-30 493C115 505 582 434 683 234S300 38 83 217" stroke-dasharray="2 7" stroke-width="1.3" opacity=".75"/>
+              <path d="M-30 460C100 526 531 415 693 244S275 40 62 243" opacity=".32"/>
+            </g>
+            <g fill="#73ffff">
+              <circle cx="654" cy="259" r="4" class="beacon"/>
+              <circle cx="311" cy="465" r="3" class="beacon"/>
+            </g>
+          </svg>
+          <img src="figure/ur5e-cloud.webp" alt="" width="1600" height="1240" fetchpriority="high">
+          <canvas width="1600" height="1240"></canvas>
+          <svg viewBox="0 0 800 620" fill="none" class="scan">
+            <use href="#orbit" stroke="#94ffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 1500" class="signal"/>
+          </svg>
+        </div>
+      </div>
+    </section>
 
+    <section class="wrap section" id="demos" aria-labelledby="research">
+      <div class="section-head">
+        <h2 id="research" class="section-heading">Research demos<span>.</span></h2>
+        <div class="categories" aria-label="研究分野">
+          <a href="#robotics" id="tab-robotics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h11M6 21v-3a3 3 0 0 1 6 0v3M6 17 3 8m5 0 3 7M7 4l8 2M8 8l7 2m4 0 1 3m-3-2-1 3 2 2m2-3 2 1-1 3"/><circle cx="5.5" cy="6" r="2.5"/><circle cx="17" cy="8" r="2.5"/></svg>Robotics</a>
+          <a href="#vision" id="tab-vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Computer Vision</a>
+          <a href="#powder" id="tab-powder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="4" r="2.3"/><circle cx="7" cy="12" r="2.3"/><circle cx="17" cy="12" r="2.3"/><circle cx="2" cy="20" r="2.3"/><circle cx="12" cy="20" r="2.3"/><circle cx="22" cy="20" r="2.3"/></g></svg>Powder Simulation</a>
+          <a href="#brain" id="tab-brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c0-4-6-4-6 1-3 0-4 4-2.5 6A4 4 0 0 0 5 19c2 4 7 3 7 0V5Zm0 0c0-4 6-4 6 1 3 0 4 4 2.5 6A4 4 0 0 1 19 19c-2 4-7 3-7 0M6 6q0 3 3 3m9-3q0 3-3 3m-3 3q-5 0-5 4m5-4q5 0 5 4"/></svg>Human Brain</a>
+        </div>
+      </div>
+      <section class="field" id="robotics">
+        <h3>Robotics</h3>
+        <div class="collection">
+          <article class="demo">
+            <h4><button type="button" aria-controls="motion-planning-media motion-planning-summary">
+              <span class="num">01</span>動作経路計画
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="motion-planning-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/motion-planning.jpg"
+                   aria-label="UR5eがRRT-Connectで経路を探索し、オレンジ色の障害物を避けて往復するMuJoCoシミュレーション">
+              <source src="figure/motion-planning.mp4" type="video/mp4">
+              <a href="figure/motion-planning.mp4">動作経路計画の動画を見る</a>
+            </video>
+            <div class="summary" id="motion-planning-summary">
+              <p>RRT-Connectで障害物を避けて目標姿勢に至る経路を計画します。関節の可動域やアーム各部の干渉も検証します。</p>
+            </div>
+          </article>
+          <article class="demo">
+            <h4><button type="button" aria-controls="lab-automation-media lab-automation-summary">
+              <span class="num">02</span>ラボラトリオートメーション
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="lab-automation-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/lab-automation.jpg"
+                   aria-label="UR5eがグリッパーでオレンジ色の試験管をつかみ、青いラックから緑のラックに移し替えるシミュレーション">
+              <source src="figure/lab-automation.mp4" type="video/mp4">
+              <a href="figure/lab-automation.mp4">ラボラトリオートメーションの動画を見る</a>
+            </video>
+            <div class="summary" id="lab-automation-summary">
+              <p>試験管の移載など、実験操作を把持・搬送・挿入といった動作に分解します。逆運動学で手先の軌道を各関節の動きに変換し、グリッパーの開閉と組み合わせて一連の作業を自動化します。</p>
+            </div>
+          </article>
+          <article class="demo">
+            <h4><button type="button" aria-controls="digital-twin-media digital-twin-summary">
+              <span class="num">03</span>デジタルツイン
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="digital-twin-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/digital-twin.jpg"
+                   aria-label="実機を模したUR5eとデジタルツインの連動デモ。手先カメラの画像からオレンジ色の箱の位置と向きを推定し、右の仮想空間に反映します。">
+              <source src="figure/digital-twin.mp4" type="video/mp4">
+              <a href="figure/digital-twin.mp4">デジタルツインの動画を見る</a>
+            </video>
+            <div class="summary" id="digital-twin-summary">
+              <p>ロボットの関節角度と手先カメラの画像をもとに、作業環境を仮想空間に再現します。画像から推定した物体の位置と向きをロボットの座標系に変換し、アームの動きと同期させます。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="field" id="vision">
+        <h3>Computer Vision</h3>
+        <div class="collection">
+          <article class="demo">
+            <h4><button type="button" aria-controls="object-pose-media object-pose-summary">
+              <span class="num">01</span>姿勢推定（物体）
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="object-pose-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/object-pose.jpg"
+                   aria-label="砂糖の箱の実写映像に、画像から推定した6自由度の姿勢を立体枠とXYZ軸で重ね、位置と回転角を表示します。">
+              <source src="figure/object-pose.mp4" type="video/mp4">
+              <a href="figure/object-pose.mp4">物体の6DoF姿勢推定の動画を見る</a>
+            </video>
+            <div class="summary" id="object-pose-summary">
+              <p>単眼カメラの画像から、物体の3次元位置と向き（6自由度）を推定します。画像上の特徴点と3Dモデル上の対応点を使い、PnP法でカメラに対する物体の姿勢を求めます。</p>
+              <a href="licenses/YCB-Video-LICENSE.txt" target="_blank" rel="noopener">YCB-Video © 2017 Yu Xiang · MIT <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+          <article class="demo">
+            <h4><button type="button" aria-controls="human-pose-media human-pose-summary">
+              <span class="num">02</span>姿勢推定（人）
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="human-pose-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/human-pose.jpg"
+                   aria-label="屋外で運動する人の実写映像に、MediaPipeで推定した全身の骨格を左右で色分けして重ねます。">
+              <source src="figure/human-pose.mp4" type="video/mp4">
+              <a href="figure/human-pose.mp4">人の姿勢推定の動画を見る</a>
+            </video>
+            <div class="summary" id="human-pose-summary">
+              <p>MediaPipeを使い、映像から肩や膝、足首などの関節位置を推定します。関節の位置を時系列で追跡し、姿勢の変化や手足の動きを定量化します。</p>
+              <a href="https://github.com/anibali/aspset-510" target="_blank" rel="noopener">ASPset-510 · Nibali et al. · CC0 <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="field" id="powder">
+        <h3>Powder Simulation</h3>
+        <div class="collection">
+          <article class="demo">
+            <h4><button type="button" aria-controls="powder-dispensing-media powder-dispensing-summary">
+              <span class="num">01</span>粉体分注（離散要素法）
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="powder-dispensing-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/powder-dispensing.jpg"
+                   aria-label="MUSENによる粉体分注シミュレーション。ホッパーからバイアルに粒子が落下して堆積する様子と、容器内の質量の推移をスロー再生で示します。">
+              <source src="figure/powder-dispensing.mp4" type="video/mp4">
+              <a href="figure/powder-dispensing.mp4">粉体分注シミュレーションの動画を見る</a>
+            </video>
+            <div class="summary" id="powder-dispensing-summary">
+              <p>離散要素法（DEM）を用いて、粒子同士や容器の壁との接触を計算します。MUSENでホッパーからの粉体の流れを再現し、粒子の速度や分注量の時間変化を評価します。</p>
+              <a href="https://github.com/msolids/musen" target="_blank" rel="noopener">MUSEN · Dosta et al. (2020) <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="field" id="brain">
+        <h3>Human Brain</h3>
+        <div class="collection">
+          <article class="demo">
+            <h4><button type="button" aria-controls="standing-balance-media standing-balance-summary">
+              <span class="num">01</span>立位姿勢制御
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="standing-balance-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/standing-balance.jpg"
+                   aria-label="前後から押された倒立振子モデルが足首の間欠制御で立ち直る様子と、体の角度・制御トルクの推移。人物の傾きは2倍に拡大しています。">
+              <source src="figure/standing-balance.mp4" type="video/mp4">
+              <a href="figure/standing-balance.mp4">立位姿勢制御の動画を見る</a>
+            </video>
+            <div class="summary" id="standing-balance-summary">
+              <p>人の身体を足首まわりに揺れる倒立振子としてモデル化します。傾きと角速度に応じて足首のトルクを切り替える間欠制御を用い、外乱を受けても立位を保てる仕組みを解析します。</p>
+              <a href="https://link.springer.com/article/10.1007/s00422-024-00993-0" target="_blank" rel="noopener">参考論文 · Takazawa et al. (2024) <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+          <article class="demo">
+            <h4><button type="button" aria-controls="reinforcement-learning-media reinforcement-learning-summary">
+              <span class="num">02</span>強化学習
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
+            </button></h4>
+            <video id="reinforcement-learning-media" width="960" height="540" controls muted loop playsinline preload="none"
+                   poster="figure/reinforcement-learning.jpg"
+                   aria-label="倒立振子の立位姿勢を価値反復法で学習。同じ外力で、未学習時は傾きが10度に達し、5回目は前傾が残り、50回目はほぼ直立に戻ります。人物の傾きは2倍に拡大しています。">
+              <source src="figure/reinforcement-learning.mp4" type="video/mp4">
+              <a href="figure/reinforcement-learning.mp4">立位姿勢制御の強化学習の動画を見る</a>
+            </video>
+            <div class="summary" id="reinforcement-learning-summary">
+              <p>身体の傾きと角速度に応じて姿勢を補正する強さを選ぶ方策を、価値反復法で学習させます。身体の揺れと足首にかかる負荷の両方を抑えるように評価関数を設計します。</p>
+              <a href="https://link.springer.com/article/10.1007/s00422-024-00993-0" target="_blank" rel="noopener">参考論文 · Takazawa et al. (2024) <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="career wrap section" id="career" aria-labelledby="career-title">
+      <div>
+        <h2 id="career-title" class="section-heading">Career<span>.</span></h2>
+        <a href="publications.html" class="related">Publications <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2021-03">2021.03</time>
+          <div><h3>大阪大学 基礎工学部</h3><p>システム科学科 生物工学コース 卒業（工学）</p></div>
+        </li>
+        <li>
+          <time datetime="2023-03">2023.03</time>
+          <div><h3>大阪大学大学院 基礎工学研究科</h3><p>機能創成専攻 生体工学領域 博士前期課程 修了（工学）</p></div>
+        </li>
+        <li>
+          <time datetime="2023-04">2023.04 〜</time>
+          <div><h3>分析計測機器メーカー</h3><p>研究所 勤務</p></div>
+        </li>
+      </ol>
+    </section>
+  </main>
 </body>
 </html>

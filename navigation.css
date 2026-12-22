@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  --nav-height: 76px;
+  background: #020016;
+  scrollbar-gutter: stable;
+}
+body { background-color: #020016; }
+.navbar {
+  --accent: #68f6e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--nav-height);
+  padding-inline: max(7%, (100% - 1220px) / 2);
+  box-shadow: inset 0 -1px #838fc32b;
+  font: 500 15px/1.25 "Space Grotesk", Arial, sans-serif;
+}
+/* One shared T spans both lines of the wordmark. */
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #f6f8ff;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: .91;
+  letter-spacing: -.045em;
+}
+.logo .initial {
+  width: 1.85em;
+  height: 2.04em;
+  position: relative;
+  top: -.06em;
+  margin-right: -.6em;
+  color: transparent;
+  background: linear-gradient(148deg, #87ffe5 10%, #4aeaf3 47%, #6687ff 88%);
+  clip-path: polygon(11% 0, 100% 0, 88% 14%, 58% 14%, 58% 87%, 41% 100%, 41% 14%, 0 14%);
+}
+.logo span:last-child::after { content: "."; color: var(--accent); }
+.nav-links {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(8px, 1.3vw, 24px);
+  margin-right: -12px;
+}
+.nav-links a {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 12px;
+  color: #c7cee2;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-links svg {
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.navbar a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 7px; }
+.nav-links a[aria-current] {
+  color: var(--accent);
+  background: radial-gradient(ellipse 50% 68% at 50% 115%, #37f7df1f, transparent);
+}
+.nav-light {
+  position: absolute;
+  inset: auto 5% 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #68f6e0 32%, #8feeff 64%, transparent);
+  pointer-events: none;
+}
+.nav-links a:not([aria-current]) .nav-light { transform: scaleX(0); opacity: .6; }
+.nav-links a[aria-current] .nav-light::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: -1.5px auto 0;
+  background: #e3ffff;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px #68f6e0, 0 0 15px 2px #48dbff80;
+}
+.nav-links a:active { color: var(--accent); }
+@media (hover: hover) {
+  .nav-links a:not([aria-current]):hover { color: #fff; }
+  .nav-links a:hover svg { color: var(--accent); }
+  .nav-links a:not([aria-current]):hover .nav-light { transform: scaleX(.65); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a, .nav-links svg { transition: color .16s ease; }
+  .nav-light { transition: transform .18s ease-out; }
+  main { animation: page-in .22s cubic-bezier(.2,.65,.3,1); }
+
+  /* Only the light travels between documents. Keep video and WebGL out of the snapshot. */
+  @view-transition { navigation: auto; }
+  :root { view-transition-name: none; }
+  .nav-links a[aria-current] .nav-light { view-transition-name: nav-light; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(nav-light) {
+    animation-duration: .27s;
+    animation-timing-function: cubic-bezier(.22,.75,.24,1);
+  }
+}
+@keyframes page-in {
+  from { opacity: .55; transform: translateY(-5px); }
+}
+
+@media (max-width: 1060px) {
+  .navbar { padding-inline: 4.5%; }
+  .nav-links { gap: 6px; }
+}
+@media (max-width: 800px) {
+  .navbar { font-size: 14px; }
+  .nav-links { margin-right: -7px; }
+  .nav-links a { padding-inline: 7px; }
+  .nav-links svg { margin-right: 5px; }
+}
+@media (max-width: 680px) {
+  html { --nav-height: 112px; }
+  .navbar { flex-direction: column; padding: 6px 2% 0; font-size: clamp(11px, 3.25vw, 14px); }
+  .navbar .logo { font-size: 18px; }
+  .nav-links { gap: 0; width: min(100%, 490px); margin-inline: auto; flex: 1; }
+  .nav-links a { flex-direction: column; flex: 1 auto; padding: 2px 0 6px; min-width: 44px; }
+  .nav-links svg { margin: 0 0 5px; width: 19px; height: 19px; }
+}
+@media (forced-colors: active) {
+  .logo .initial { forced-color-adjust: none; background: LinkText; }
+  .nav-links a[aria-current] { text-decoration: underline; }
+}
