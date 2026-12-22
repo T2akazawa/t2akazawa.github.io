@@ -26,7 +26,7 @@
   <link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="home.css">
-  <script src="figure/twin-mesh.js" defer></script>
+  <script src="figure/data/twin-mesh.js" defer></script>
   <script src="home.js" defer></script>
 </head>
 <body>
@@ -76,7 +76,7 @@
         <div class="scene">
           <canvas id="floor" width="1440" height="660"></canvas>
           <canvas id="signal" width="1440" height="660"></canvas>
-          <img src="figure/twin-poster.webp" width="2880" height="1320" fetchpriority="high" alt="">
+          <img src="figure/images/twin-poster.webp" width="2880" height="1320" fetchpriority="high" alt="">
           <canvas id="robots" width="1440" height="660"></canvas>
           <div class="label physical"><i></i>Physical</div>
           <div class="label virtual"><i></i>Virtual</div>
@@ -106,10 +106,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"/></svg>
       </button>
     </div>
-    <video controls muted playsinline loop preload="none" width="960" height="540" poster="figure/digital-twin.jpg"
+    <video controls muted playsinline loop preload="none" width="960" height="540" poster="figure/videos/digital-twin.jpg"
       aria-label="手先カメラで物体の位置と向きを推定し、仮想空間に反映するシミュレーション">
-      <source src="figure/digital-twin.mp4" type="video/mp4">
-      <a href="figure/digital-twin.mp4">動画を開く</a>
+      <source src="figure/videos/digital-twin.mp4" type="video/mp4">
+      <a href="figure/videos/digital-twin.mp4">動画を開く</a>
     </video>
     <div class="caption">
       <p>シミュレーション上の手先カメラで箱の位置と向きを推定し、アームの動きとともに仮想空間に反映します。</p>

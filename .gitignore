@@ -4,10 +4,10 @@ __pycache__/
 /tools/motion/
 
 # Local GIF exports. The site serves the MP4 versions.
-/figure/digital-twin.gif
-/figure/human-pose.gif
-/figure/lab-automation.gif
-/figure/motion-planning.gif
-/figure/object-pose.gif
-/figure/reinforcement-learning.gif
-/figure/standing-balance.gif
+/figure/videos/digital-twin.gif
+/figure/videos/human-pose.gif
+/figure/videos/lab-automation.gif
+/figure/videos/motion-planning.gif
+/figure/videos/object-pose.gif
+/figure/videos/reinforcement-learning.gif
+/figure/videos/standing-balance.gif

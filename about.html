@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="about.css">
   <script src="about.js" defer></script>
-  <script src="figure/ur5e-points.js" defer></script>
+  <script src="figure/data/ur5e-points.js" defer></script>
   <script src="particles.js" defer></script>
 </head>
 <body>
@@ -113,7 +113,7 @@
               <circle cx="311" cy="465" r="3" class="beacon"/>
             </g>
           </svg>
-          <img src="figure/ur5e-cloud.webp" alt="" width="1600" height="1240" fetchpriority="high">
+          <img src="figure/images/ur5e-cloud.webp" alt="" width="1600" height="1240" fetchpriority="high">
           <canvas width="1600" height="1240"></canvas>
           <svg viewBox="0 0 800 620" fill="none" class="scan">
             <use href="#orbit" stroke="#94ffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 1500" class="signal"/>
@@ -141,10 +141,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="motion-planning-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/motion-planning.jpg"
+                   poster="figure/videos/motion-planning.jpg"
                    aria-label="UR5eがRRT-Connectで経路を探索し、オレンジ色の障害物を避けて往復するMuJoCoシミュレーション">
-              <source src="figure/motion-planning.mp4" type="video/mp4">
-              <a href="figure/motion-planning.mp4">動作経路計画の動画を見る</a>
+              <source src="figure/videos/motion-planning.mp4" type="video/mp4">
+              <a href="figure/videos/motion-planning.mp4">動作経路計画の動画を見る</a>
             </video>
             <div class="summary" id="motion-planning-summary">
               <p>RRT-Connectで障害物を避けて目標姿勢に至る経路を計画します。関節の可動域やアーム各部の干渉も検証します。</p>
@@ -156,10 +156,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="lab-automation-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/lab-automation.jpg"
+                   poster="figure/videos/lab-automation.jpg"
                    aria-label="UR5eがグリッパーでオレンジ色の試験管をつかみ、青いラックから緑のラックに移し替えるシミュレーション">
-              <source src="figure/lab-automation.mp4" type="video/mp4">
-              <a href="figure/lab-automation.mp4">ラボラトリオートメーションの動画を見る</a>
+              <source src="figure/videos/lab-automation.mp4" type="video/mp4">
+              <a href="figure/videos/lab-automation.mp4">ラボラトリオートメーションの動画を見る</a>
             </video>
             <div class="summary" id="lab-automation-summary">
               <p>試験管の移載など、実験操作を把持・搬送・挿入といった動作に分解します。逆運動学で手先の軌道を各関節の動きに変換し、グリッパーの開閉と組み合わせて一連の作業を自動化します。</p>
@@ -171,10 +171,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="digital-twin-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/digital-twin.jpg"
+                   poster="figure/videos/digital-twin.jpg"
                    aria-label="実機を模したUR5eとデジタルツインの連動デモ。手先カメラの画像からオレンジ色の箱の位置と向きを推定し、右の仮想空間に反映します。">
-              <source src="figure/digital-twin.mp4" type="video/mp4">
-              <a href="figure/digital-twin.mp4">デジタルツインの動画を見る</a>
+              <source src="figure/videos/digital-twin.mp4" type="video/mp4">
+              <a href="figure/videos/digital-twin.mp4">デジタルツインの動画を見る</a>
             </video>
             <div class="summary" id="digital-twin-summary">
               <p>ロボットの関節角度と手先カメラの画像をもとに、作業環境を仮想空間に再現します。画像から推定した物体の位置と向きをロボットの座標系に変換し、アームの動きと同期させます。</p>
@@ -192,10 +192,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="object-pose-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/object-pose.jpg"
+                   poster="figure/videos/object-pose.jpg"
                    aria-label="砂糖の箱の実写映像に、画像から推定した6自由度の姿勢を立体枠とXYZ軸で重ね、位置と回転角を表示します。">
-              <source src="figure/object-pose.mp4" type="video/mp4">
-              <a href="figure/object-pose.mp4">物体の6DoF姿勢推定の動画を見る</a>
+              <source src="figure/videos/object-pose.mp4" type="video/mp4">
+              <a href="figure/videos/object-pose.mp4">物体の6DoF姿勢推定の動画を見る</a>
             </video>
             <div class="summary" id="object-pose-summary">
               <p>単眼カメラの画像から、物体の3次元位置と向き（6自由度）を推定します。画像上の特徴点と3Dモデル上の対応点を使い、PnP法でカメラに対する物体の姿勢を求めます。</p>
@@ -208,10 +208,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="human-pose-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/human-pose.jpg"
+                   poster="figure/videos/human-pose.jpg"
                    aria-label="屋外で運動する人の実写映像に、MediaPipeで推定した全身の骨格を左右で色分けして重ねます。">
-              <source src="figure/human-pose.mp4" type="video/mp4">
-              <a href="figure/human-pose.mp4">人の姿勢推定の動画を見る</a>
+              <source src="figure/videos/human-pose.mp4" type="video/mp4">
+              <a href="figure/videos/human-pose.mp4">人の姿勢推定の動画を見る</a>
             </video>
             <div class="summary" id="human-pose-summary">
               <p>MediaPipeを使い、映像から肩や膝、足首などの関節位置を推定します。関節の位置を時系列で追跡し、姿勢の変化や手足の動きを定量化します。</p>
@@ -230,10 +230,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="powder-dispensing-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/powder-dispensing.jpg"
+                   poster="figure/videos/powder-dispensing.jpg"
                    aria-label="MUSENによる粉体分注シミュレーション。ホッパーからバイアルに粒子が落下して堆積する様子と、容器内の質量の推移をスロー再生で示します。">
-              <source src="figure/powder-dispensing.mp4" type="video/mp4">
-              <a href="figure/powder-dispensing.mp4">粉体分注シミュレーションの動画を見る</a>
+              <source src="figure/videos/powder-dispensing.mp4" type="video/mp4">
+              <a href="figure/videos/powder-dispensing.mp4">粉体分注シミュレーションの動画を見る</a>
             </video>
             <div class="summary" id="powder-dispensing-summary">
               <p>離散要素法（DEM）を用いて、粒子同士や容器の壁との接触を計算します。MUSENでホッパーからの粉体の流れを再現し、粒子の速度や分注量の時間変化を評価します。</p>
@@ -252,10 +252,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="standing-balance-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/standing-balance.jpg"
+                   poster="figure/videos/standing-balance.jpg"
                    aria-label="前後から押された倒立振子モデルが足首の間欠制御で立ち直る様子と、体の角度・制御トルクの推移。人物の傾きは2倍に拡大しています。">
-              <source src="figure/standing-balance.mp4" type="video/mp4">
-              <a href="figure/standing-balance.mp4">立位姿勢制御の動画を見る</a>
+              <source src="figure/videos/standing-balance.mp4" type="video/mp4">
+              <a href="figure/videos/standing-balance.mp4">立位姿勢制御の動画を見る</a>
             </video>
             <div class="summary" id="standing-balance-summary">
               <p>人の身体を足首まわりに揺れる倒立振子としてモデル化します。傾きと角速度に応じて足首のトルクを切り替える間欠制御を用い、外乱を受けても立位を保てる仕組みを解析します。</p>
@@ -268,10 +268,10 @@
               <svg class="indicator" aria-hidden="true"><use href="#plus"/></svg>
             </button></h4>
             <video id="reinforcement-learning-media" width="960" height="540" controls muted loop playsinline preload="none"
-                   poster="figure/reinforcement-learning.jpg"
+                   poster="figure/videos/reinforcement-learning.jpg"
                    aria-label="倒立振子の立位姿勢を価値反復法で学習。同じ外力で、未学習時は傾きが10度に達し、5回目は前傾が残り、50回目はほぼ直立に戻ります。人物の傾きは2倍に拡大しています。">
-              <source src="figure/reinforcement-learning.mp4" type="video/mp4">
-              <a href="figure/reinforcement-learning.mp4">立位姿勢制御の強化学習の動画を見る</a>
+              <source src="figure/videos/reinforcement-learning.mp4" type="video/mp4">
+              <a href="figure/videos/reinforcement-learning.mp4">立位姿勢制御の強化学習の動画を見る</a>
             </video>
             <div class="summary" id="reinforcement-learning-summary">
               <p>身体の傾きと角速度に応じて姿勢を補正する強さを選ぶ方策を、価値反復法で学習させます。身体の揺れと足首にかかる負荷の両方を抑えるように評価関数を設計します。</p>
