@@ -153,7 +153,6 @@ main svg:not([viewBox]) { width: 20px; height: 20px; fill: none; stroke: current
 @media (max-width: 920px) {
   .identity { width: 48%; }
   .bio { font-size: 13px; }
-  .wide { display: none; }
   .visual { width: 74%; right: -12%; }
   .career { grid-template-columns: 28% 1fr; }
   .timeline li { grid-template-columns: 105px 1fr; padding-left: 24px; }
@@ -188,4 +187,7 @@ main svg:not([viewBox]) { width: 20px; height: 20px; fill: none; stroke: current
   .bio { font-size: 13px; }
   .intro h1 { margin-top: 12px; }
   .kanji { margin-top: 10px; }
+}
+@media (max-width: 340px) {
+  .bio { letter-spacing: -.015em; }
 }
